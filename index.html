@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Afnan Omer">
+    <meta name="description" content="Personal portfolio webpage showcasing web development skills, certifications, and projects from Internet and Web Basics course in Riga, Latvia">
+    <title>Student Portfolio - Internet and Web Basics</title>
+    
+    <!-- External CSS Link -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Internal CSS (minimal demonstration for Task 14) -->
+    <style>
+        /* Internal CSS demonstration - These styles show how internal CSS works */
+        /* Most styles have been moved to external styles.css file (Task 15) */
+        blockquote q {
+            font-size: 1rem;
+        }
+        
+        /* Basic heading color override */
+        h2 {
+            color: #2c2c2c;
+        }
+        
+        /* Paragraph line height */
+        p {
+            line-height: 1.7;
+        }
+    </style>
+    
+    <!-- Note: Main styles are in external styles.css file -->
+    
+    <!-- Removed inline CSS variables below - now in external stylesheet -->
+    <style>
+        :root {
+            --primary-color: #f5a962;
+            --primary-hover: #e89850;
+            --primary-dark: #d98840;
+            --bg-light: #fff9f3;
+            --text-dark: #2c2c2c;
+            --text-secondary: #666;
+            --border-color: rgba(245, 169, 98, 0.3);
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fafafa;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, #f5a962 0%, #e89850 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 0.3rem;
+        }
+
+        header .location {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(245, 169, 98, 0.7), rgba(232, 152, 80, 0.7)),
+                        url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"%3E%3Crect fill="%23f5a962" width="1200" height="600"/%3E%3Cpath fill="%23e89850" d="M0 450 Q300 350 600 450 T1200 450 V600 H0 Z"/%3E%3C/svg%3E');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 4rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        /* About Section */
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .about-text strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .about-text em {
+            font-style: italic;
+            color: var(--text-dark);
+        }
+
+        /* Skills List */
+        .skills-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .skills-list li {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .skills-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .skills-list li::before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        caption {
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 1rem;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        thead {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg-light);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        colgroup col:first-child {
+            background-color: rgba(245, 169, 98, 0.05);
+        }
+
+        td[colspan] {
+            text-align: center;
+            font-weight: 600;
+            background-color: var(--bg-light);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-card figcaption {
+            padding: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Blockquote */
+        blockquote {
+            background: var(--bg-light);
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            border-radius: 0 8px 8px 0;
+        }
+
+        blockquote cite {
+            display: block;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        blockquote cite::before {
+            content: "— ";
+        }
+
+        /* Links Section */
+        .resources-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .resources-links a {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .resources-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: scale(1.02);
+        }
+
+        .resources-links a::after {
+            content: " ↗";
+            font-size: 0.9em;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245, 169, 98, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c2c2c;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+    
+    <!-- styles.css contains main styling rules for layout, colors, typography, and spacing -->
+</head>
+<body>
+    <!-- Header with Personal Information -->
+    <header>
+        <h1>Afnan Omer</h1>
+        <p class="subtitle">Internet and Web Basics</p>
+        <p class="location">Riga, Latvia</p>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section with Background -->
+    <section class="hero" id="home">
+        <h2>Welcome</h2>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <p class="about-text">
+                I am a <strong>passionate web development student
+            </p>
+        </section>
+
+        <!-- Skills List -->
+        <section id="skills">
+            <h2>My Skills</h2>
+            <ul class="skills-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Responsive Web Design</li>
+                <li>Git</li>
+            </ul>
+        </section>
+
+        <!-- Certifications Table -->
+        <section>
+            <h2>Certifications</h2>
+            <table>
+                <caption>Professional Certifications and Achievements</caption>
+                <colgroup>
+                    <col>
+                    <col>
+                    <col>
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Certificate</th>
+                        <th>Issued By</th>
+                        <th>Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>HTML BASICS</td>
+                        <td>freeCodeCamp</td>
+                        <td>2024</td>
+                    </tr>
+                    <tr>
+                        <td>Python</td>
+                        <td>GTEC</td>
+                        <td>2023</td>
+                    </tr>
+                    <tr>
+                        <td>Front-End Development</td>
+                        <td>GTEC</td>
+                        <td>2024</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">Additional certifications in progress</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Portfolio Section
+        <section>
+            <h2>Portfolio</h2>
+            <div class="portfolio-grid">
+                <figure class="project-card">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23f5a962' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EProject 1%3C/text%3E%3C/svg%3E" alt="Screenshot of responsive landing page project showcasing modern design principles">
+                    <figcaption>
+                        <strong>Responsive Landing Page</strong><br>
+                        A modern, mobile-first landing page built with HTML5 and CSS3, featuring smooth animations and optimized performance.
+                    </figcaption>
+                </figure>
+                <figure class="project-card">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23e89850' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='24' fill='white'%3EProject 2%3C/text%3E%3C/svg%3E" alt="Interactive portfolio website with dynamic JavaScript features">
+                    <figcaption>
+                        <strong>Interactive Portfolio</strong><br>
+                        A personal portfolio website with dynamic content loading, form validation, and interactive UI components using vanilla JavaScript.
+                    </fi.  -->
+
+        <!-- Quotation Section -->
+        <section>
+            <h2>Inspiration</h2>
+            <blockquote>
+                <q style="font-size: 1rem;">Personal life is a creativity</q>
+                <cite>Martin Scorsere</cite>
+            </blockquote>
+        </section>
+
+        <!-- External Resources -->
+        <section>
+            <h2>Useful Resources</h2>
+            <div class="resources-links">
+                <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer">W3Schools</a>
+                <a href="https://developer.mozilla.org/en-US/docs/Web" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section id="contact">
+            <h2>Contact Form</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </section>
+
+        <!-- Inline CSS Example -->
+        <!-- 
+        Note: Inline CSS is not recommended for large projects because:
+        - It mixes content with presentation, violating separation of concerns
+        - It makes maintenance difficult as styles are scattered throughout HTML
+        - It cannot be reused across multiple elements
+        - It has the highest specificity, making it hard to override
+        - It increases page size and reduces caching benefits
+        -->
+        <section>
+            <h2>Inline CSS Demonstration</h2>
+            <p style="color: #d98840; font-weight: bold; background-color: #fff9f3; padding: 1rem; border-radius: 8px;">
+                This paragraph uses inline CSS styling for demonstration purposes only. In production, external stylesheets are preferred.
+            </p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Student Name</strong></p>
+        <p>Email: <a href="mailto:">Afnan</a></p>
+        <p>&copy; 2025 Student Portfolio. All rights reserved.</p>
+    </footer>
+
+    <!-- 
+    ==========================================
+    MULTIPLE CHOICE QUESTIONS (HTML/CSS Exam)
+    ==========================================
+    
+    Question 1: What does HTML stand for?
+    a) Hyper Text Markup Language
+    b) High Tech Modern Language
+    c) Home Tool Markup Language
+    d) Hyperlinks and Text Markup Language
+    
+    Answer: a) Hyper Text Markup Language
+    
+    
+    Question 2: Which CSS property is used to change the text color of an element?
+    a) text-color
+    b) font-color
+    c) color
+    d) text-style
+    
+    Answer: c) color
+    
+    
+    Question 3: What is the correct HTML element for the largest heading?
+    a) <heading>
+    b) <h6>
+    c) <h1>
+    d) <head>
+    
+    Answer: c) <h1>
+    
+    
+    Question 4: Which attribute is used to open a link in a new browser tab?
+    a) target="_blank"
+    b) new="true"
+    c) open="new"
+    d) href="_blank"
+    
+    Answer: a) target="_blank"
+    
+    
+    Question 5: What does CSS stand for?
+    a) Creative Style Sheets
+    b) Cascading Style Sheets
+    c) Computer Style Sheets
+    d) Colorful Style Sheets
+    
+    Answer: b) Cascading Style Sheets
+    
+    ==========================================
+    CREATIVE ENHANCEMENT DESCRIPTION
+    ==========================================
+    
+    Creative Feature Implemented: Smooth Hover Animations and Gradient Background
+    
+    Description:
+    I have implemented several creative enhancements throughout this webpage:
+    
+    1. Background Gradient on Hero Section: The hero section features a beautiful
+       gradient overlay combining two shades of orange, creating depth and visual interest.
+    
+    2. Hover Animations on Cards: All project cards, skill items, and buttons have
+       smooth hover transitions that lift elements up (translateY) and add shadows,
+       creating an engaging 3D effect.
+    
+    3. Submit Button Animation: The submit button has a multi-effect hover state that
+       includes color change, upward movement, and an enhanced shadow effect, making
+       the call-to-action more prominent and interactive.
+    
+    4. Link Transitions: External resource links scale slightly on hover and change
+       background color, providing clear visual feedback to users.
+    
+    These animations use CSS transitions and transforms for smooth, performant effects
+    that enhance user experience without overwhelming the design.
+    -->
+</body>
+</html>
